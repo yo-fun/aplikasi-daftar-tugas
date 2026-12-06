@@ -1,1 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Daftar Tugas - FICT 1 A</title>
+    <style>
+        /* === CSS DASAR (TEAM LEAD - PIYONA) === */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
 
+        /* === CSS BAGIAN TIM A (M. YUSUP & KEISHA): INPUT, DAFTAR TUGAS & HAPUS === */
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f9f9f9;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+        }
+        .tugas-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-hapus {
+            background-color: #dc3545;
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        .btn-hapus:hover {
+            background-color: #c82333;
+        }
+
+        /* === CSS BAGIAN TIM B (FEROZZA & RANGGA): VALIDASI ERROR & TANDA SELESAI === */
+        #pesan-error {
+            color: red;
+            font-size: 12px;
+            margin-bottom: 10px;
+            display: none;
+        }
+        .selesai {
+            text-decoration: line-through;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- === JUDUL UTAMA (TEAM LEAD - PIYONA) === -->
+        <h2>Daftar Tugas</h2>
+        
+        <!-- === HTML BAGIAN TIM A (M. YUSUP & KEISHA): INPUT & TOMBOL TAMBAH === -->
+        <div class="input-group">
+            <input type="text" id="inputTugas" placeholder="Masukkan tugas baru...">
+            <button onclick="tambahTugas()">Tambah</button>
+        </div>
+
+        <!-- === HTML BAGIAN TIM B (FEROZZA & RANGGA): PESAN VALIDASI ERROR === -->
+        <div id="pesan-error">Judul tugas tidak boleh kosong!</div>
+
+        <!-- === HTML BAGIAN TIM A (M. YUSUP & KEISHA): WADAH DAFTAR TUGAS === -->
+        <ul id="listTugas">
+            <!-- Tugas akan muncul di sini secara dinamis -->
+        </ul>
+    </div>
+
+    <script>
+        function tambahTugas() {
+            const input = document.getElementById("inputTugas");
+            const listTugas = document.getElementById("listTugas");
+
+            // === JS BAGIAN TIM B (FEROZZA & RANGGA): VALIDASI INPUT TIDAK KOSONG ===
+            const pesanError = document.getElementById("pesan-error");
+            const nilaiInput = input.value.trim();
+            if (nilaiInput === "") {
+                pesanError.style.display = "block";
+                return;
+            }
+            pesanError.style.display = "none";
+
+            // === JS BAGIAN TIM A (M. YUSUP & KEISHA): TAMBAH & TAMPILKAN TUGAS ===
+            const nomorUrut = listTugas.children.length + 1;
+            const li = document.createElement("li");
+
+            const divInfo = document.createElement("div");
+            divInfo.className = "tugas-info";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.onchange = function() {
+                aturStatusSelesai(checkbox, spanTeks);
+            };
+
+            const spanTeks = document.createElement("span");
+            spanTeks.textContent = `${nomorUrut}. ${nilaiInput}`;
+
+            divInfo.appendChild(checkbox);
+            divInfo.appendChild(spanTeks);
+
+            const btnHapus = document.createElement("button");
+            btnHapus.textContent = "Hapus";
+            btnHapus.className = "btn-hapus";
+            btnHapus.onclick = function() {
+                li.remove();
+                perbaruiNomorUrut();
+            };
+
+            li.appendChild(divInfo);
+            li.appendChild(btnHapus);
+            listTugas.appendChild(li);
+            input.value = "";
+        }
+
+        // === JS BAGIAN TIM B (FEROZZA & RANGGA): FUNGSI STATUS SELESAI & NOMOR URUT ===
+        function aturStatusSelesai(checkbox, spanTeks) {
+            if (checkbox.checked) {
+                spanTeks.classList.add("selesai");
+            } else {
+                spanTeks.classList.remove("selesai");
+            }
+        }
+
+        function perbaruiNomorUrut() {
+            const listTugas = document.getElementById("listTugas");
+            const items = listTugas.getElementsByTagName("li");
+            for (let i = 0; i < items.length; i++) {
+                const span = items[i].querySelector(".tugas-info span");
+                const teksAsli = span.textContent.replace(/^\d+\.\s*/, "");
+                span.textContent = `${i + 1}. ${teksAsli}`;
+            }
+        }
+    </script>
+
+</body>
+</html>
